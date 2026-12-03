@@ -130,3 +130,10 @@ Through repeated trials, we shall ascertain the means by which the beasts may be
 - QOL text changes
 - Amplify effects of maddening difficulty
 - Scale levels and level requirements
+
+## Settings presets
+You may create your own settings presets if you ever wish to save settings for future reuse.
+The randomizer also comes with three built-in presets:
+- Standard protocol: Moderate randomization that includes the most popular randomization features.
+- Extreme perturbation: Heavy randomization that includes almost everything. My personal favorite.
+- Zero survivability: Light randomization, but with features that make the game much harder. If vanilla maddening wasn't hard enough.
