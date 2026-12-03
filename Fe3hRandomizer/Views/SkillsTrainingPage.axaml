@@ -1,0 +1,100 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.SkillsTrainingPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Skills &amp; training"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Learnsets and skill ranks"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterProficiencies}">
+              <TextBlock Text="Randomize proficiencies" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterStartingRanks}">
+              <TextBlock Text="Randomize starting skill ranks" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterSpells}">
+              <TextBlock Text="Randomize spell learnsets" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterSpells}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.EnsureAlliedSpellsAtD}">
+                  <TextBlock Text="Guarantee a spell at rank D" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterSkills}">
+              <TextBlock Text="Randomize ability learnsets" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterCombatArts}">
+              <TextBlock Text="Randomize combat art learnsets" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterPersonalAbilities}">
+              <TextBlock Text="Randomize personal abilities" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Shared learnsets"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeGenericAbilities}">
+              <TextBlock Text="Randomize shared ability learnsets" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeGenericAbilities}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.PreserveProwessAbilities}">
+                  <TextBlock Text="Keep Prowess abilities" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeGenericCombatArts}">
+              <TextBlock Text="Randomize shared combat art learnsets" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Instruction"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeBuddingTalents}">
+              <TextBlock Text="Randomize budding talents" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.CanRandomizeAlliedTalentLessons}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.AllowMultipleAlliedBuddingTalents}">
+                  <TextBlock Text="Allow multiple budding talents" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeBuddingTalentLessonCounts}">
+                  <TextBlock Text="Randomize lessons needed" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeFacultyTraining}">
+              <TextBlock Text="Randomize faculty training skills" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeSeminars}">
+              <TextBlock Text="Randomize seminar skills" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeGoals}">
+              <TextBlock Text="Randomize study goals" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Enemy abilities"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyPersonalAbilities}">
+              <TextBlock Text="Randomize enemy personal abilities" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

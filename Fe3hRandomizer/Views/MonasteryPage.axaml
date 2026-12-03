@@ -1,0 +1,127 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.MonasteryPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Monastery"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Professor Level"/>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorLectureExperience}">
+              <TextBlock Text="Randomize instruction experience" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorExperienceRequirements}">
+              <TextBlock Text="Randomize experience needed to level up" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorMonthlyFunds}">
+              <TextBlock Text="Randomize monthly funds" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorLecturePoints}">
+              <TextBlock Text="Randomize instruction points" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorBattlePoints}">
+              <TextBlock Text="Randomize battle activity points" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorAdjutantCounts}">
+              <TextBlock Text="Randomize adjutant slots" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeProfessorActivityPoints}">
+              <TextBlock Text="Randomize exploration activity points" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.UnlockMasterClasses}">
+              <TextBlock Text="Remove the Professor Level requirement for Master classes" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Calendar"/>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeRestrictedFreeDays}">
+              <TextBlock Text="Randomize restrictions on free days" TextWrapping="Wrap"/>
+            </CheckBox>
+            <TextBlock Classes="fieldLabel" Margin="0,5,0,0" Text="Free-day events"/>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeRareMonsterSightings}">
+              <TextBlock Text="Randomize Rare Monster Sightings" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeCafeteriaEvents}">
+              <TextBlock Text="Randomize dining events and daily specials" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeChoirEvents}">
+              <TextBlock Text="Randomize choir events" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGardeningEvents}">
+              <TextBlock Text="Randomize gardening events" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeFishingEvents}">
+              <TextBlock Text="Randomize fishing events" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Exploration"/>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeFishingRewards}">
+              <TextBlock Text="Randomize fishing rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGardeningRewards}">
+              <TextBlock Text="Randomize gardening rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeCultivationCosts}">
+              <TextBlock Text="Randomize cultivation costs" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeChoirProficiencies}">
+              <TextBlock Text="Randomize choir proficiencies" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeCookingProficiencies}">
+              <TextBlock Text="Randomize cooking proficiencies" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeQuestCurrencyRewards}">
+              <TextBlock Text="Randomize quest rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Dining and gifts"/>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeMealRewards}">
+              <TextBlock Text="Randomize meal recipes and rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeMealPreferences}">
+              <TextBlock Text="Randomize meal preferences" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGiftPreferences}">
+              <TextBlock Text="Randomize gift preferences" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGiftPrices}">
+              <TextBlock Text="Randomize gift prices" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Group tasks"/>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGroupWorkGold}">
+              <TextBlock Text="Randomize gold rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGroupWorkItems}">
+              <TextBlock Text="Randomize item rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGroupWorkSkills}">
+              <TextBlock Text="Randomize skills trained" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Monastery.RandomizeGroupWorkProficiencies}">
+              <TextBlock Text="Randomize group task proficiencies" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

@@ -1,0 +1,185 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.CharactersPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Characters"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Allied stats"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterBases}">
+              <TextBlock Text="Randomize base stats" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterBases}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterMovementBases}">
+                  <TextBlock Text="Include Movement" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterGrowths}">
+              <TextBlock Text="Randomize stat growths" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterGrowths}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterMovementGrowths}">
+                  <TextBlock Text="Include Movement" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <StackPanel Spacing="5">
+              <TextBlock Classes="fieldLabel" Text="Stat caps"/>
+              <ComboBox SelectedIndex="{Binding Options.Characters.AlliedCapMode}" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Keep original caps"/>
+                <ComboBoxItem Content="Randomize caps"/>
+                <ComboBoxItem Content="Remove caps"/>
+              </ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Allied classes and inventory"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterStartingClasses}">
+              <TextBlock Text="Randomize starting classes" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterStartingInventories}">
+              <TextBlock Text="Randomize starting inventory and battalions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterStartingInventories}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterStartingInventoryItems}">
+                  <TextBlock Text="Include items" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Character details and appearances"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterBirthdays}">
+              <TextBlock Text="Randomize birthdays" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterAssetPackages}">
+              <TextBlock Text="Shuffle character appearances" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterAssetPackages}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.MatchAppearanceGender}">
+                  <TextBlock Text="Match gender" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.Characters.MatchAppearanceAgeGroup}">
+                  <TextBlock Text="Match age group" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Characters.ShuffleOutfitColors}">
+              <TextBlock Text="Randomize outfit colors" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterModelData}">
+              <TextBlock Text="Randomize character proportions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterAnimations}">
+              <TextBlock Text="Shuffle non-combat animations" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterAnimations}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.IncludeCaneNonCombatAnimations}">
+                  <TextBlock Text="Include cane animations" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Enemy stats"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterBases}">
+              <TextBlock Text="Randomize base stats" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeEnemyCharacterBases}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterMovementBases}">
+                  <TextBlock Text="Include Movement" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterGrowths}">
+              <TextBlock Text="Randomize stat growths" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeEnemyCharacterGrowths}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterMovementGrowths}">
+                  <TextBlock Text="Include Movement" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <StackPanel Spacing="5">
+              <TextBlock Classes="fieldLabel" Text="Stat caps"/>
+              <ComboBox SelectedIndex="{Binding Options.Characters.EnemyCapMode}" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Keep original caps"/>
+                <ComboBoxItem Content="Randomize caps"/>
+                <ComboBoxItem Content="Remove caps"/>
+              </ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Enemy classes and inventory"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterStartingClasses}">
+              <TextBlock Text="Randomize starting classes" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterStartingInventories}">
+              <TextBlock Text="Randomize starting inventory and battalions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeEnemyCharacterStartingInventories}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterStartingInventoryItems}">
+                  <TextBlock Text="Include items" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Crests"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterCrests}">
+              <TextBlock Text="Randomize allied Crests" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeEnemyCharacterCrests}">
+              <TextBlock Text="Randomize enemy Crests" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Recruitment and supports"/>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeRecruitmentRequirements}">
+              <TextBlock Text="Randomize recruitment requirements" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Characters.RandomizeCharacterSupportBonuses}">
+              <TextBlock Text="Randomize support bonuses" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Characters.RandomizeCharacterSupportBonuses}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Characters.IncludeSupportMightAndCritAvoid}">
+                  <TextBlock Text="Include Might and Crit Avoid" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

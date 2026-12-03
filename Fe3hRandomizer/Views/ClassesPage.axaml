@@ -1,0 +1,222 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.ClassesPage" x:DataType="vm:MainViewModel">
+<UserControl.Resources>
+  <DataTemplate x:Key="ClassTiers" x:DataType="vm:ClassTierSelectionViewModel">
+    <StackPanel Spacing="2">
+      <TextBlock Classes="fieldLabel" Text="Class tiers"/>
+      <WrapPanel>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Monster}" Content="Monster"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Starter}" Content="Starting"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Beginner}" Content="Beginner"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Intermediate}" Content="Intermediate"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Advanced}" Content="Advanced"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Master}" Content="Master"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Unique}" Content="Unique"/>
+      </WrapPanel>
+    </StackPanel>
+  </DataTemplate>
+  <DataTemplate x:Key="NonMonsterTiers" x:DataType="vm:ClassTierSelectionViewModel">
+    <StackPanel Spacing="2">
+      <TextBlock Classes="fieldLabel" Text="Class tiers"/>
+      <WrapPanel>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Starter}" Content="Starting"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Beginner}" Content="Beginner"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Intermediate}" Content="Intermediate"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Advanced}" Content="Advanced"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Master}" Content="Master"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Unique}" Content="Unique"/>
+      </WrapPanel>
+    </StackPanel>
+  </DataTemplate>
+  <DataTemplate x:Key="CertificationTiers" x:DataType="vm:ClassTierSelectionViewModel">
+    <StackPanel Spacing="2">
+      <TextBlock Classes="fieldLabel" Text="Class tiers"/>
+      <WrapPanel>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Beginner}" Content="Beginner"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Intermediate}" Content="Intermediate"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Advanced}" Content="Advanced"/>
+        <CheckBox Margin="0,0,10,0" IsChecked="{Binding Master}" Content="Master"/>
+      </WrapPanel>
+    </StackPanel>
+  </DataTemplate>
+</UserControl.Resources>
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Classes"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Class stats"/>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassPlayerGrowths}">
+              <TextBlock Text="Randomize player growth modifiers" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassPlayerGrowths}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.PlayerGrowthTierSelection}" ContentTemplate="{StaticResource NonMonsterTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassEnemyGrowths}">
+              <TextBlock Text="Randomize enemy growth modifiers" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassEnemyGrowths}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.EnemyGrowthTierSelection}" ContentTemplate="{StaticResource NonMonsterTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassStatBoosts}">
+              <TextBlock Text="Randomize stat boosts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassStatBoosts}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.StatBoostTierSelection}" ContentTemplate="{StaticResource NonMonsterTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassBaseStats}">
+              <TextBlock Text="Randomize class base stats" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassBaseStats}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.BaseStatTierSelection}" ContentTemplate="{StaticResource NonMonsterTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassMountBoosts}">
+              <TextBlock Text="Randomize mounted stat boosts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassMountBoosts}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.MountBoostTierSelection}" ContentTemplate="{StaticResource NonMonsterTiers}"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Weapons and movement"/>
+            <CheckBox IsChecked="{Binding Options.Classes.RemoveClassWeaponRestrictions}">
+              <TextBlock Text="Remove class brawling and magic restrictions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassWeaponTypes}" IsEnabled="{Binding Options.Classes.RemoveClassWeaponRestrictions}">
+              <TextBlock Text="Randomize weapon types" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassTyping}">
+              <TextBlock Text="Randomize class types" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassMovementTypes}">
+              <TextBlock Text="Randomize movement types" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassProficiencies}">
+              <TextBlock Text="Randomize class proficiencies" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassAdjutantTypes}">
+              <TextBlock Text="Randomize adjutant roles" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Certification"/>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassTierRequirements}">
+              <TextBlock Text="Randomize level requirements" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassTierRequirements}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.CertificationLevelTierSelection}" ContentTemplate="{StaticResource CertificationTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassCertificationRequirements}">
+              <TextBlock Text="Randomize required skill ranks" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassCertificationRequirements}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.CertificationSkillTierSelection}" ContentTemplate="{StaticResource CertificationTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassCertificationItems}">
+              <TextBlock Text="Randomize certification items" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Classes.RandomizeClassCertificationItems}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Classes.AllowNonSealCertificationItems}">
+                  <TextBlock Text="Allow items other than Seals" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RemoveClassGenderRestrictions}">
+              <TextBlock Text="Remove class gender restrictions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.TreatSpecialClassesAsAdvanced}">
+              <TextBlock Text="Treat Special classes as Advanced" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Mastery and abilities"/>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassMasteryRequirements}">
+              <TextBlock Text="Randomize mastery EXP requirements" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassMasteryRequirements}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.MasteryTierSelection}" ContentTemplate="{StaticResource NonMonsterTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassExperienceYields}">
+              <TextBlock Text="Randomize EXP yield" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassExperienceYields}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.ExperienceYieldTierSelection}" ContentTemplate="{StaticResource ClassTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassMasteryAbilities}">
+              <TextBlock Text="Randomize mastery abilities" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassMasteryCombatArts}">
+              <TextBlock Text="Randomize mastery combat arts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassAbilities}">
+              <TextBlock Text="Randomize class abilities" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassAbilities}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.OrdinaryAbilityTierSelection}" ContentTemplate="{StaticResource ClassTiers}"/>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassDefaultEquippedAbilities}">
+              <TextBlock Text="Randomize equipped abilities for enemies" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.Classes.RandomizeClassDefaultEquippedAbilities}">
+              <StackPanel Spacing="3">
+                <ContentControl Content="{Binding Options.Classes.EquippedAbilityTierSelection}" ContentTemplate="{StaticResource ClassTiers}"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Appearance and animations"/>
+            <CheckBox IsChecked="{Binding Options.Classes.RandomizeClassMounts}">
+              <TextBlock Text="Shuffle mounts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.SetClassUnitsToScale}">
+              <TextBlock Text="Standardize unit size on battle maps" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.ProvideClassWeaponAnimations}">
+              <TextBlock Text="Add missing class weapon animations" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Classes.SetArmoredClassAnimations}">
+              <TextBlock Text="Match animations to armored class types" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

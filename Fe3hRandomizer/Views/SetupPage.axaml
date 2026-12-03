@@ -1,0 +1,48 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.SetupPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Setup"/>
+    <Grid ColumnDefinitions="1.25*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Game folder"/>
+            <TextBlock Classes="muted" Text="Select the romfs folder from your game dump." TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding InputFolder}" PlaceholderText="Path to your romfs folder"/>
+              <Button Grid.Column="1" Command="{Binding BrowseInputCommand}" Content="Browse…"/>
+            </Grid>
+            <TextBlock Classes="success" Text="Game files ready" IsVisible="{Binding IsWorkspaceValid}"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Export destination"/>
+            <TextBlock Classes="muted" Text="The randomizer creates the new mod here." TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding OutputFolder}" PlaceholderText="Choose where to save the mod"/>
+              <Button Grid.Column="1" Command="{Binding BrowseOutputCommand}" Content="Browse…"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Seed"/>
+            <TextBlock Classes="muted" Text="Use the same seed and settings to repeat a randomization. Leave it blank to generate one when needed." TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox Classes="mono" Text="{Binding Seed}" PlaceholderText="Optional whole number"/>
+              <Button Grid.Column="1" Command="{Binding GenerateSeedCommand}" Content="Generate"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

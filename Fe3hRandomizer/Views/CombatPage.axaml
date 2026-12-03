@@ -1,0 +1,194 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.CombatPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Combat"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Attacks"/>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeWeaponStats}">
+              <TextBlock Text="Randomize weapons" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeSpellStats}">
+              <TextBlock Text="Randomize spells" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeTurrets}">
+              <TextBlock Text="Randomize artillery weapons" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeGambits}">
+              <TextBlock Text="Randomize gambits" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeMonsterAttacks}">
+              <TextBlock Text="Randomize staggering blows" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeCombatArtStats}">
+              <TextBlock Text="Randomize combat arts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions">
+              <Border.IsEnabled>
+                <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                  <Binding Path="Options.Combat.RandomizeWeaponStats"/>
+                  <Binding Path="Options.Combat.RandomizeSpellStats"/>
+                  <Binding Path="Options.Combat.RandomizeTurrets"/>
+                  <Binding Path="Options.Combat.RandomizeGambits"/>
+                  <Binding Path="Options.Combat.RandomizeMonsterAttacks"/>
+                  <Binding Path="Options.Combat.RandomizeCombatArtStats"/>
+                </MultiBinding>
+              </Border.IsEnabled>
+              <Expander Header="Attack properties" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="3">
+                  <CheckBox IsChecked="{Binding Options.Combat.AttackRange}">
+                    <TextBlock Text="Randomize range and gambit area" TextWrapping="Wrap"/>
+                  </CheckBox>
+                  <StackPanel Spacing="3">
+                      <StackPanel.IsEnabled>
+                        <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                          <Binding Path="Options.Combat.RandomizeWeaponStats"/>
+                          <Binding Path="Options.Combat.RandomizeSpellStats"/>
+                          <Binding Path="Options.Combat.RandomizeTurrets"/>
+                          <Binding Path="Options.Combat.RandomizeGambits"/>
+                          <Binding Path="Options.Combat.RandomizeMonsterAttacks"/>
+                        </MultiBinding>
+                      </StackPanel.IsEnabled>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackStatusEffects}">
+                      <TextBlock Text="Status effects and gambit movement" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackEffectiveness}">
+                      <TextBlock Text="Effectiveness" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <Border Classes="subOptions" IsEnabled="{Binding Options.Combat.AttackEffectiveness}">
+                      <StackPanel Spacing="3">
+                        <CheckBox IsChecked="{Binding Options.Combat.AttackPreserveBows}">
+                          <TextBlock Text="Keep bows effective against fliers" TextWrapping="Wrap"/>
+                        </CheckBox>
+                      </StackPanel>
+                    </Border>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackUses}">
+                      <TextBlock Text="Durability and uses" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackMight}">
+                      <TextBlock Text="Might" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackHit}">
+                      <TextBlock Text="Hit" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackCrit}">
+                      <TextBlock Text="Crit" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackWeight}">
+                      <TextBlock Text="Weight" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackDamageType}">
+                      <TextBlock Text="Physical or magical damage" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackIgnoreDefense}">
+                      <TextBlock Text="Ignore Def or Res" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackLeaveAtOneHp}">
+                      <TextBlock Text="Leave targets at 1 HP" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.AttackDoubleAttack}">
+                      <TextBlock Text="Strike twice" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <Border Classes="subOptions" IsEnabled="{Binding Options.Combat.AttackDoubleAttack}">
+                      <StackPanel Spacing="3">
+                        <CheckBox IsChecked="{Binding Options.Combat.AttackPreserveGauntlets}">
+                          <TextBlock Text="Keep gauntlets’ double strikes" TextWrapping="Wrap"/>
+                        </CheckBox>
+                      </StackPanel>
+                    </Border>
+                  </StackPanel>
+                </StackPanel>
+              </Expander>
+            </Border>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Combat.RandomizeCombatArtStats}">
+              <StackPanel Spacing="3">
+                <Expander Header="Combat art properties" HorizontalAlignment="Stretch">
+                  <StackPanel Spacing="3">
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtAvoid}">
+                      <TextBlock Text="Avoid" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtMight}">
+                      <TextBlock Text="Might" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtCrit}">
+                      <TextBlock Text="Crit" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtHit}">
+                      <TextBlock Text="Hit" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtEffects}">
+                      <TextBlock Text="Special effects" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtDurabilityCost}">
+                      <TextBlock Text="Durability cost" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.Combat.ArtEffectiveness}">
+                      <TextBlock Text="Effectiveness" TextWrapping="Wrap"/>
+                    </CheckBox>
+                  </StackPanel>
+                </Expander>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Battalions"/>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeBattalionEndurance}">
+              <TextBlock Text="Randomize endurance" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeBattalionBaseBoosts}">
+              <TextBlock Text="Randomize base stat boosts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeBattalionGrowthBoosts}">
+              <TextBlock Text="Randomize growths" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeBattalionStatBoosts}">
+              <TextBlock Text="Randomize stat bonuses" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Combat.RandomizeBattalionStatBoosts}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Combat.IncludeAllBattalionStatBoosts}">
+                  <TextBlock Text="Allow bonuses to stats other than Charm" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeBattalionGambits}">
+              <TextBlock Text="Randomize battalion gambits" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Monster barriers"/>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeMonsterBarrierBreakItems}">
+              <TextBlock Text="Randomize barrier break rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeMonsterLatentAbilities}">
+              <TextBlock Text="Randomize latent abilities" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeMonsterBarrierAbilities}">
+              <TextBlock Text="Randomize barrier abilities" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Combat.RandomizeMonsterBarrierBreakItems}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.Combat.AllowNonMineralBarrierBreakItems}">
+                  <TextBlock Text="Allow rewards other than ore" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

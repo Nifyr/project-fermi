@@ -1,0 +1,155 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Fe3hRandomizer.ViewModels"
+        xmlns:views="using:Fe3hRandomizer.Views"
+        x:Class="Fe3hRandomizer.Views.MainWindow" x:DataType="vm:MainViewModel"
+        Title="Project Fermi" Icon="/Assets/project-fermi.ico" Width="1150" Height="810" MinWidth="900" MinHeight="600"
+        Background="{StaticResource FermiBackground}" Foreground="{StaticResource FermiText}"
+        FontFamily="{StaticResource FermiBodyFont}" FontSize="14">
+  <Window.Styles>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{StaticResource FermiMuted}"/></Style>
+    <Style Selector="TextBlock.success"><Setter Property="Foreground" Value="{StaticResource FermiSuccess}"/></Style>
+    <Style Selector="TextBlock.error"><Setter Property="Foreground" Value="{StaticResource FermiError}"/></Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{StaticResource FermiMonoFont}"/>
+    </Style>
+    <Style Selector="TextBox.mono">
+      <Setter Property="FontFamily" Value="{StaticResource FermiMonoFont}"/>
+    </Style>
+    <Style Selector="TextBlock.fieldLabel">
+      <Setter Property="Foreground" Value="{StaticResource FermiMuted}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style Selector="TextBlock.pageTitle">
+      <Setter Property="FontFamily" Value="{StaticResource FermiHeadingFont}"/>
+      <Setter Property="FontSize" Value="30"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.cardTitle">
+      <Setter Property="FontFamily" Value="{StaticResource FermiHeadingFont}"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource FermiText}"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="Background" Value="{StaticResource FermiPanel}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FermiBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Border.subOptions">
+      <Setter Property="Margin" Value="8,0,0,4"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FermiSelectedBorder}"/>
+      <Setter Property="BorderThickness" Value="2,0,0,0"/>
+      <Setter Property="Padding" Value="9,2,0,3"/>
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="MinHeight" Value="30"/>
+    </Style>
+    <Style Selector="TabItem">
+      <!-- The fixed height reserves room for Fluent's selection marker in both states. -->
+      <Setter Property="Height" Value="39"/>
+      <Setter Property="MinHeight" Value="39"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{StaticResource FermiMuted}"/>
+    </Style>
+    <Style Selector="TabItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{StaticResource FermiHover}"/>
+      <Setter Property="TextElement.Foreground" Value="{StaticResource FermiText}"/>
+    </Style>
+    <Style Selector="TabItem:selected">
+      <Setter Property="Background" Value="{StaticResource FermiSelected}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FermiSelectedBorder}"/>
+      <Setter Property="Foreground" Value="{StaticResource FermiAccent}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TabItem:selected:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{StaticResource FermiSelected}"/>
+      <Setter Property="TextElement.Foreground" Value="{StaticResource FermiAccent}"/>
+    </Style>
+    <Style Selector="TabItem.workspaceTab">
+      <Setter Property="Background" Value="{StaticResource FermiPanel}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FermiBorder}"/>
+      <Setter Property="Foreground" Value="{StaticResource FermiText}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TabItem.workspaceTab:selected">
+      <Setter Property="Background" Value="{StaticResource FermiSelected}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource FermiSelectedBorder}"/>
+      <Setter Property="Foreground" Value="{StaticResource FermiAccent}"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="{StaticResource FermiPanel}" BorderBrush="{StaticResource FermiBorder}" BorderThickness="0,0,0,1" Padding="22,12">
+      <Grid ColumnDefinitions="58,*" ColumnSpacing="16" MinHeight="58">
+        <Image Source="/Assets/agartha-mark.png" Width="52" Height="52" VerticalAlignment="Center"
+               RenderOptions.BitmapInterpolationMode="HighQuality"/>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+          <TextBlock Text="Project Fermi" FontFamily="{StaticResource FermiHeadingFont}" FontSize="31" FontWeight="SemiBold"/>
+          <TextBlock Classes="muted" Text="Fire Emblem: Three Houses Randomizer" FontSize="12"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <TabControl Grid.Row="1" TabStripPlacement="Left" IsEnabled="{Binding !IsExporting}"
+                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+      <TabControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate>
+      </TabControl.ItemsPanel>
+      <TabControl.Template>
+        <ControlTemplate>
+          <Grid ColumnDefinitions="202,*">
+            <Border Background="{StaticResource FermiRail}" BorderBrush="{StaticResource FermiBorder}" BorderThickness="0,0,1,0">
+              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12,14">
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+              </ScrollViewer>
+            </Border>
+            <Panel Grid.Column="1" ClipToBounds="True">
+              <ContentPresenter Name="PART_SelectedContentHost2" IsVisible="False"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+              <ContentPresenter Name="PART_SelectedContentHost"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Panel>
+          </Grid>
+        </ControlTemplate>
+      </TabControl.Template>
+      <TabItem Classes="workspaceTab" Header="Setup" Margin="0,0,0,3"><views:SetupPage/></TabItem>
+      <TabItem Classes="workspaceTab" Header="Settings presets" Margin="0,0,0,12"><views:ProfilesPage/></TabItem>
+      <TabItem Header="Characters"><views:CharactersPage/></TabItem>
+      <TabItem Header="Skills &amp; training"><views:SkillsTrainingPage/></TabItem>
+      <TabItem Header="Monastery"><views:MonasteryPage/></TabItem>
+      <TabItem Header="Battle maps"><views:BattleMapsPage/></TabItem>
+      <TabItem Header="Classes"><views:ClassesPage/></TabItem>
+      <TabItem Header="Combat"><views:CombatPage/></TabItem>
+      <TabItem Header="Shops &amp; forging"><views:ShopsPage/></TabItem>
+      <TabItem Header="Text &amp; music"><views:TextMusicPage/></TabItem>
+      <TabItem Header="Difficulty"><views:DifficultyPage/></TabItem>
+    </TabControl>
+    <Border Grid.Row="2" Background="{StaticResource FermiPanel}" BorderBrush="{StaticResource FermiBorder}" BorderThickness="0,1,0,0" Padding="22,12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+        <StackPanel Spacing="6" VerticalAlignment="Center">
+          <TextBlock Text="{Binding Status}" Classes.error="{Binding HasDetails}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsExporting}" Height="5" Maximum="100" AutomationProperties.Name="Export in progress"/>
+          <Expander Header="Details" IsVisible="{Binding HasDetails}">
+            <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <TextBlock Classes="muted mono" Text="{Binding Details}" TextWrapping="Wrap" FontSize="12"/>
+            </ScrollViewer>
+          </Expander>
+        </StackPanel>
+        <Button Grid.Column="1" Classes="accent" Command="{Binding ExportCommand}" IsEnabled="{Binding CanExport}"
+                Content="Export randomization" MinHeight="40" VerticalAlignment="Center" Padding="16,8" FontWeight="SemiBold" CornerRadius="3"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,202 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.BattleMapsPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Battle maps"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Deployment"/>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeAlliedMapDeployments}">
+              <TextBlock Text="Randomize allied starting positions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapDeployments}">
+              <TextBlock Text="Randomize enemy starting positions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeNpcMapDeployments}">
+              <TextBlock Text="Randomize NPC starting positions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions">
+              <Border.IsEnabled>
+                <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                  <Binding Path="Options.BattleMaps.RandomizeAlliedMapDeployments"/>
+                  <Binding Path="Options.BattleMaps.RandomizeEnemyMapDeployments"/>
+                  <Binding Path="Options.BattleMaps.RandomizeNpcMapDeployments"/>
+                </MultiBinding>
+              </Border.IsEnabled>
+              <StackPanel Spacing="3">
+                <StackPanel Spacing="5">
+                  <TextBlock Classes="fieldLabel" Text="Units moved (%)"/>
+                  <TextBox Classes="mono" Width="104" HorizontalAlignment="Left" Text="{Binding Options.BattleMaps.MapDeploymentSelectionPercentage}"/>
+                </StackPanel>
+                <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapDeployments}">
+                  <StackPanel Spacing="3">
+                    <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyCommanderMapDeployments}">
+                      <TextBlock Text="Include enemy commanders" TextWrapping="Wrap"/>
+                    </CheckBox>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.MaximizeAlliedMapDeployments}">
+              <TextBlock Text="Maximize allied deployment slots" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.AddExtraBattleMapEnemies}">
+              <TextBlock Text="Add more enemies" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.AddExtraBattleMapEnemies}">
+              <StackPanel Spacing="3">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                  <StackPanel Spacing="5">
+                    <TextBlock Classes="fieldLabel" Text="Minimum increase (%)"/>
+                    <TextBox Classes="mono" Width="90" HorizontalAlignment="Left" Text="{Binding Options.BattleMaps.ExtraBattleMapEnemiesMinimumPercentage}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1">
+                    <StackPanel Spacing="5">
+                      <TextBlock Classes="fieldLabel" Text="Maximum increase (%)"/>
+                      <TextBox Classes="mono" Width="90" HorizontalAlignment="Left" Text="{Binding Options.BattleMaps.ExtraBattleMapEnemiesMaximumPercentage}"/>
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Terrain"/>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeTerrain}">
+              <TextBlock Text="Randomize terrain stats" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeTerrain}">
+              <CheckBox IsChecked="{Binding Options.BattleMaps.IncludeNeutralTerrain}">
+                <TextBlock Text="Include terrain with no stat modifiers" TextWrapping="Wrap"/>
+              </CheckBox>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Chests"/>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeBattleMapChestRewards}">
+              <TextBlock Text="Randomize chest rewards" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeBattleMapChestRewards}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeBattleMapChestRewardTypes}">
+                  <TextBlock Text="Allow non-battle items as chest rewards" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Enemy classes"/>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapClasses}">
+              <TextBlock Text="Randomize enemy classes" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapClasses}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapClassesIndividually}">
+                  <TextBlock Text="Randomize each unit separately" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Enemy inventory and combat"/>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapWeapons}">
+              <TextBlock Text="Randomize weapons" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapEquipment}">
+              <TextBlock Text="Randomize equipment" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapItems}">
+              <TextBlock Text="Randomize items" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions">
+              <Border.IsEnabled>
+                <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                  <Binding Path="Options.BattleMaps.RandomizeEnemyMapWeapons"/>
+                  <Binding Path="Options.BattleMaps.RandomizeEnemyMapEquipment"/>
+                  <Binding Path="Options.BattleMaps.RandomizeEnemyMapItems"/>
+                </MultiBinding>
+              </Border.IsEnabled>
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapInventoryHolders}">
+                  <TextBlock Text="Randomize who gets custom inventory" TextWrapping="Wrap"/>
+                </CheckBox>
+                <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapInventoryHolders}">
+                  <StackPanel Spacing="3">
+                    <CheckBox IsChecked="{Binding Options.BattleMaps.ForceEnemyCommanderMapInventory}">
+                      <TextBlock Text="Always include commanders" TextWrapping="Wrap"/>
+                    </CheckBox>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapDrops}">
+              <TextBlock Text="Randomize who drops items" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapSpells}">
+              <TextBlock Text="Randomize custom spell lists" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapSpells}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapSpellHolders}">
+                  <TextBlock Text="Randomize who has a custom spell list" TextWrapping="Wrap"/>
+                </CheckBox>
+                <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapSpellHolders}">
+                  <StackPanel Spacing="3">
+                    <CheckBox IsChecked="{Binding Options.BattleMaps.ForceEnemyCommanderMapSpells}">
+                      <TextBlock Text="Always include commanders" TextWrapping="Wrap"/>
+                    </CheckBox>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapBattalions}">
+              <TextBlock Text="Randomize battalions" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapBattalions}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapBattalionHolders}">
+                  <TextBlock Text="Randomize who has a battalion" TextWrapping="Wrap"/>
+                </CheckBox>
+                <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapBattalionHolders}">
+                  <StackPanel Spacing="3">
+                    <CheckBox IsChecked="{Binding Options.BattleMaps.ForceEnemyCommanderMapBattalions}">
+                      <TextBlock Text="Always include commanders" TextWrapping="Wrap"/>
+                    </CheckBox>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapAbilities}">
+              <TextBlock Text="Randomize custom equipped ability sets" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapAbilities}">
+              <CheckBox IsChecked="{Binding Options.BattleMaps.ForceEnemyCommanderMapAbilities}" Content="Always give commanders custom abilities"/>
+            </Border>
+            <CheckBox IsChecked="{Binding Options.BattleMaps.RandomizeEnemyMapCombatArts}">
+              <TextBlock Text="Randomize combat arts" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.BattleMaps.RandomizeEnemyMapCombatArts}">
+              <CheckBox IsChecked="{Binding Options.BattleMaps.ForceEnemyCommanderMapCombatArts}" Content="Always give commanders a combat art"/>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

@@ -1,0 +1,49 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.DifficultyPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Difficulty"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Maddening"/>
+            <CheckBox IsChecked="{Binding Options.Difficulty.AmplifyMaddening}">
+              <TextBlock Text="Amplify Maddening" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Difficulty.AmplifyMaddening}">
+              <StackPanel Spacing="3">
+                <StackPanel Spacing="5">
+                  <TextBlock Classes="fieldLabel" Text="Amplification (%)"/>
+                  <TextBox Classes="mono" Width="100" HorizontalAlignment="Left" Text="{Binding Options.Difficulty.MaddeningAmplificationPercentage}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Level scaling"/>
+            <CheckBox IsChecked="{Binding Options.Difficulty.ScaleScenarioLevels}">
+              <TextBlock Text="Enable level scaling" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Border Classes="subOptions" IsEnabled="{Binding Options.Difficulty.ScaleScenarioLevels}">
+              <StackPanel Spacing="3">
+                <StackPanel Spacing="5">
+                  <TextBlock Classes="fieldLabel" Text="Level multiplier (%)"/>
+                  <TextBox Classes="mono" Width="100" HorizontalAlignment="Left" Text="{Binding Options.Difficulty.ScenarioLevelMultiplierPercentage}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

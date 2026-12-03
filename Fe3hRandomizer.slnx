@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Fe3hRandomizer/Fe3hRandomizer.csproj" />
+  <Project Path="Fe3hRandomizer.Tests/Fe3hRandomizer.Tests.csproj" />
+</Solution>

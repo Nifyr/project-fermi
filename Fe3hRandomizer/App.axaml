@@ -1,0 +1,55 @@
+﻿<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Fe3hRandomizer.App"
+             xmlns:local="using:Fe3hRandomizer"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <SolidColorBrush x:Key="FermiBackground">#0C1118</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiPanel">#151F29</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiBorder">#2B404C</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiAccent">#69D9DE</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiText">#D5E7EC</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiSuccess">#66BFA0</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiWarning">#D6BA76</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiError">#CF6975</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiMuted">#8297A5</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiRail">#101821</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiHover">#1C2C37</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiSelected">#1D343E</SolidColorBrush>
+        <SolidColorBrush x:Key="FermiSelectedBorder">#3C6A75</SolidColorBrush>
+
+        <FontFamily x:Key="FermiHeadingFont">Bahnschrift, Segoe UI</FontFamily>
+        <FontFamily x:Key="FermiBodyFont">Segoe UI, sans-serif</FontFamily>
+        <FontFamily x:Key="FermiMonoFont">Cascadia Mono, Consolas, monospace</FontFamily>
+
+        <SolidColorBrush x:Key="ButtonBackground">#1C2C37</SolidColorBrush>
+        <SolidColorBrush x:Key="ButtonBorderBrush">#2B404C</SolidColorBrush>
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#253944</SolidColorBrush>
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver">#3C6A75</SolidColorBrush>
+        <SolidColorBrush x:Key="ButtonBackgroundPressed">#151F29</SolidColorBrush>
+        <SolidColorBrush x:Key="ButtonBackgroundDisabled">#101821</SolidColorBrush>
+
+        <SolidColorBrush x:Key="TextControlPlaceholderForeground">#8297A5</SolidColorBrush>
+        <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
+
+        <SolidColorBrush x:Key="AccentButtonForeground">#0C1118</SolidColorBrush>
+        <SolidColorBrush x:Key="AccentButtonForegroundPointerOver">#0C1118</SolidColorBrush>
+        <SolidColorBrush x:Key="AccentButtonForegroundPressed">#0C1118</SolidColorBrush>
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Dark" Accent="#69D9DE" RegionColor="#0C1118"
+                                       BaseHigh="#D5E7EC" BaseMediumHigh="#B4C8D1" BaseMedium="#8297A5"
+                                       ChromeLow="#101821" ChromeMediumLow="#151F29" ChromeMedium="#1C2C37"
+                                       ChromeHigh="#2B404C" ErrorText="#CF6975" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+    </Application.Styles>
+</Application>

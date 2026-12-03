@@ -1,0 +1,94 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.ShopsPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Shops &amp; forging"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Shop prices"/>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeWeaponShopPrices}">
+              <TextBlock Text="Randomize Armory prices" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeItemShopPrices}">
+              <TextBlock Text="Randomize Item shop prices" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeBattalionShopPrices}">
+              <TextBlock Text="Randomize Battalion guild prices" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeAnnaShopPrices}">
+              <TextBlock Text="Randomize Anna’s shop prices" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizePaganAltarPrices}">
+              <TextBlock Text="Randomize Pagan altar prices" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Renown"/>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeInfluencerCosts}">
+              <TextBlock Text="Randomize Influencer costs" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeSaintStatueCosts}">
+              <TextBlock Text="Randomize Saint Statue costs" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeSaintStatuePerks}">
+              <TextBlock Text="Randomize Saint Statue bonuses" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Shop stock"/>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeWeaponShopStock}">
+              <TextBlock Text="Randomize Armory stock" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeItemShopStock}">
+              <TextBlock Text="Randomize Item shop stock" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeBattalionShopStock}">
+              <TextBlock Text="Randomize Battalion guild stock" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeMerchantShopStock}">
+              <TextBlock Text="Randomize Merchants stock" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeAnnaShopStock}">
+              <TextBlock Text="Randomize Anna’s shop stock" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizePaganAltarStock}">
+              <TextBlock Text="Randomize Pagan altar stock" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Blacksmith"/>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeForgeCosts}">
+              <TextBlock Text="Randomize forging prices" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeForgeMaterials}">
+              <TextBlock Text="Randomize forging materials" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeForgeRecipes}">
+              <TextBlock Text="Randomize forging results" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeForgeProfessorLevels}">
+              <TextBlock Text="Randomize required Professor Levels" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeRepairRequirements}">
+              <TextBlock Text="Randomize repair materials and quantities" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

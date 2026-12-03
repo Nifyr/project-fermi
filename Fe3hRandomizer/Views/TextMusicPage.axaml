@@ -1,0 +1,84 @@
+  <UserControl xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:vm="using:Fe3hRandomizer.ViewModels"
+  xmlns:conv="using:Avalonia.Data.Converters"
+  x:Class="Fe3hRandomizer.Views.TextMusicPage" x:DataType="vm:MainViewModel">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,16,24,20" Spacing="16">
+      <TextBlock Classes="pageTitle" Text="Text &amp; music"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+      <StackPanel Grid.Column="0" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="In-game text"/>
+            <ComboBox SelectedIndex="{Binding Options.TextAndMusic.TextModeIndex}" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="Keep original text"/>
+              <ComboBoxItem Content="Update descriptions"/>
+              <ComboBoxItem Content="Shuffle English text"/>
+            </ComboBox>
+            <Border Classes="subOptions" IsVisible="{Binding Options.TextAndMusic.IsUpdatingText}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RewriteTextQualityOfLife}">
+                  <TextBlock Text="Apply quality-of-life text updates" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+            <Border Classes="subOptions" IsVisible="{Binding Options.TextAndMusic.IsShufflingText}">
+              <StackPanel Spacing="3">
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeMessageText}">
+                  <TextBlock Text="Menus and descriptions" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeScriptText}">
+                  <TextBlock Text="Main story dialogue" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeGroupWorkScriptText}">
+                  <TextBlock Text="Group task dialogue" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeTutorialScriptText}">
+                  <TextBlock Text="Tutorials" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeBattleScriptText}">
+                  <TextBlock Text="Battle dialogue" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeArchiveText}">
+                  <TextBlock Text="Other dialogue" TextWrapping="Wrap"/>
+                </CheckBox>
+                <Border Classes="subOptions">
+                  <Border.IsEnabled>
+                    <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                      <Binding Path="Options.TextAndMusic.RandomizeMessageText"/>
+                      <Binding Path="Options.TextAndMusic.RandomizeScriptText"/>
+                      <Binding Path="Options.TextAndMusic.RandomizeGroupWorkScriptText"/>
+                      <Binding Path="Options.TextAndMusic.RandomizeTutorialScriptText"/>
+                      <Binding Path="Options.TextAndMusic.RandomizeBattleScriptText"/>
+                      <Binding Path="Options.TextAndMusic.RandomizeArchiveText"/>
+                    </MultiBinding>
+                  </Border.IsEnabled>
+                  <StackPanel Spacing="3">
+                    <CheckBox IsChecked="{Binding Options.TextAndMusic.PoolTextSources}">
+                      <TextBlock Text="Mix the selected text categories" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Options.TextAndMusic.PreserveStringLengths}">
+                      <TextBlock Text="Keep text near its original length" TextWrapping="Wrap"/>
+                    </CheckBox>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Music"/>
+            <CheckBox IsChecked="{Binding Options.TextAndMusic.RandomizeBattleMusic}">
+              <TextBlock Text="Shuffle music" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

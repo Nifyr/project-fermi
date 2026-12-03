@@ -1,0 +1,4 @@
+<Project>
+  <!-- Avalonia 11's transitive telemetry task writes outside the workspace in sandboxed builds. -->
+  <Target Name="AvaloniaStats" />
+</Project>
