@@ -396,6 +396,8 @@ public sealed class CombatSettingsEditor(ProfileSettingsEditor editor) : Profile
     public bool RandomizeSpellStats { get => Value.RandomizeSpellStats; set => Update(Value with { RandomizeSpellStats = value }); }
     public bool RandomizeTurrets { get => Value.RandomizeTurrets; set => Update(Value with { RandomizeTurrets = value }); }
     public bool RandomizeWeaponStats { get => Value.RandomizeWeaponStats; set => Update(Value with { RandomizeWeaponStats = value }); }
+    public bool RandomizeCrestNumbers { get => Value.RandomizeCrestNumbers; set => Update(Value with { RandomizeCrestNumbers = value }); }
+    public bool RandomizeAbilityNumbers { get => Value.RandomizeAbilityNumbers; set => Update(Value with { RandomizeAbilityNumbers = value }); }
 }
 
 public sealed partial class TextAndMusicSettingsEditor(ProfileSettingsEditor editor) : ProfileSettingsSection(editor)

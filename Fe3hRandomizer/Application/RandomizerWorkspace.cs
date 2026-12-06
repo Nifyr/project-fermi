@@ -368,7 +368,6 @@ public sealed class RandomizerWorkspace(PersonDataFormat personDataFormat, Class
             if (writeMessageText && (profile.Settings.RandomizeGambits || profile.Settings.RandomizeCombatArtStats || refreshBattalionDescriptions))
                 foreach (var (line, text) in new ItemPropertyTextRewriter().CreateAdvanced(itemData, itemDataFormat, profile.Settings.RandomizeGambits, profile.Settings.RandomizeCombatArtStats, refreshBattalionDescriptions)) generatedTextReplacements[line] = text;
             outputItemData = itemData;
-            replacements.Add(new(gameFileCatalog.Get(GameFileId.ItemData).Data0Index, itemData.Bytes));
         }
         if (profile.Settings.AmplifyMaddening || profile.Settings.ScaleScenarioLevels || profile.Settings.EnsureEarlyBattleLevels)
         {
@@ -413,6 +412,27 @@ public sealed class RandomizerWorkspace(PersonDataFormat personDataFormat, Class
                 worldSpoilers = worldSpoilers with { SaintStatues = WorldSpoilerReader.ReadStatues(shopData) };
             replacements.Add(new(gameFileCatalog.Get(GameFileId.ShopData).Data0Index, shopData.Bytes));
         }
+        if (profile.Settings.RandomizeCrestNumbers || profile.Settings.RandomizeAbilityNumbers)
+        {
+            var skillFile = await sourceFiles.LoadAsync(GameFileId.SkillData);
+            var skillBytes = (byte[])skillFile.Bytes.Clone();
+            var skillText = profile.Settings.RewriteBasicMessageText ? generatedTextReplacements : null;
+            if (profile.Settings.RandomizeCrestNumbers)
+                CrestRateRandomizer.Transform(skillBytes, seed, skillText);
+            if (profile.Settings.RandomizeAbilityNumbers)
+            {
+                var itemData = outputItemData ?? workspace.ItemData
+                    ?? throw new InvalidOperationException("Ability randomization requires fixed_data.bin.");
+                var itemBytes = (byte[])itemData.Bytes.Clone();
+                var msgBytes = textInputs.FirstOrDefault(input => input.IsMessage)?.Bytes
+                    ?? await File.ReadAllBytesAsync(Path.Combine(workspace.FolderPath, TextBinRandomizer.RelativePath), cancellationToken);
+                new AbilityNumberRandomizer(seed).Transform(skillBytes, itemBytes, msgBytes, skillText);
+                outputItemData = itemData with { Bytes = itemBytes };
+            }
+            replacements.Add(new(skillFile.Descriptor.Data0Index, skillBytes));
+        }
+        if (outputItemData is not null)
+            replacements.Add(new(gameFileCatalog.Get(GameFileId.ItemData).Data0Index, outputItemData.Bytes));
         var textRewriter = new TextBinQualityOfLifeRewriter();
         var selectedText = new List<PatchFileReplacement>();
         foreach (var input in textInputs)

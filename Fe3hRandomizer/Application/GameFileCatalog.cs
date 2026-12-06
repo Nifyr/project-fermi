@@ -11,6 +11,7 @@ public sealed class GameFileCatalog
         [GameFileId.StageData] = new(GameFileId.StageData, 10, "nx/data/fixed_stagedata.bin"),
         [GameFileId.ClassData] = new(GameFileId.ClassData, 11, "nx/data/fixed_classdata.bin"),
         [GameFileId.ActData] = new(GameFileId.ActData, 13, "nx/data/fixed_act_data.bin"),
+        [GameFileId.SkillData] = new(GameFileId.SkillData, 15, "nx/data/fixed_skill.bin"),
         [GameFileId.PersonData] = new(GameFileId.PersonData, 12, "nx/data/fixed_persondata.bin"),
         [GameFileId.ScenarioData] = new(GameFileId.ScenarioData, 22, "nx/data/fixed_scenario.bin")
         , [GameFileId.ItemData] = new(GameFileId.ItemData, 6, "nx/data/fixed_data.bin"),

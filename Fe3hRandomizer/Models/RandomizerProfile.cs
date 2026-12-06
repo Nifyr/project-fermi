@@ -27,6 +27,8 @@ public sealed record RandomizerSettings(bool RandomizeCharacterGrowths, bool Ran
     public bool RandomizeGiftPrices { get; init; }
     public bool RandomizeBattleMapChestRewards { get; init; }
     public bool RandomizeTerrain { get; init; }
+    public bool RandomizeCrestNumbers { get; init; }
+    public bool RandomizeAbilityNumbers { get; init; }
     public bool IncludeNeutralTerrain { get; init; }
     public bool RandomizeAlliedMapDeployments { get; init; }
     public bool RandomizeEnemyMapDeployments { get; init; }

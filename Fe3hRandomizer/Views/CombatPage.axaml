@@ -141,6 +141,17 @@
       <StackPanel Grid.Column="1" Spacing="14">
         <Border Classes="card">
           <StackPanel Spacing="7">
+            <TextBlock Classes="cardTitle" Text="Abilities and crests"/>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeAbilityNumbers}">
+              <TextBlock Text="Randomize ability values" TextWrapping="Wrap"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Combat.RandomizeCrestNumbers}">
+              <TextBlock Text="Randomize crest activation rates" TextWrapping="Wrap"/>
+            </CheckBox>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
             <TextBlock Classes="cardTitle" Text="Battalions"/>
             <CheckBox IsChecked="{Binding Options.Combat.RandomizeBattalionEndurance}">
               <TextBlock Text="Randomize endurance" TextWrapping="Wrap"/>

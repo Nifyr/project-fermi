@@ -62,7 +62,7 @@ internal sealed class ExportOptions(RandomizerSettings settings)
     public bool RequiresSeed => RandomizeCharacters || RandomizeClasses || RandomizeActivity || RandomizeItems || RandomizeShops
         || RandomizeGifts || GroupWork.AnyEnabled || BattleMaps.RequiresSeed || settings.RandomizeRecruitmentRequirements
         || settings.RandomizeQuestCurrencyRewards || settings.RandomizeCalendarSchedule || settings.RandomizeBattleMusic
-        || settings.RandomizeTerrain
+        || settings.RandomizeTerrain || settings.RandomizeCrestNumbers || settings.RandomizeAbilityNumbers
         || settings.RandomizeMessageText || settings.RandomizeArchiveText || settings.RewriteTextQualityOfLife || SelectedScripts.Count > 0;
 
     private bool RandomizeCharacters => AlliedTalents || EnemyTalents || AlliedSeminars || EnemySeminars || AlliedGoals || EnemyGoals
