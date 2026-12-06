@@ -28,6 +28,8 @@
     "ScaleScenarioLevels": false,
     "ScenarioLevelMultiplierPercentage": 150,
     "RandomizeWeaponStats": true,
+    "RandomizeAbilityNumbers": true,
+    "RandomizeCrestNumbers": true,
     "RandomizeSpellStats": true,
     "RandomizeTurrets": true,
     "RandomizeGambits": true,
