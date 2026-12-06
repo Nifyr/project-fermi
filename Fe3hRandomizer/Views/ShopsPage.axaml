@@ -50,9 +50,6 @@
             <CheckBox IsChecked="{Binding Options.Shops.RandomizeWeaponShopStock}">
               <TextBlock Text="Randomize Armory stock" TextWrapping="Wrap"/>
             </CheckBox>
-            <CheckBox IsChecked="{Binding Options.Shops.RandomizeItemShopStock}">
-              <TextBlock Text="Randomize Item shop stock" TextWrapping="Wrap"/>
-            </CheckBox>
             <CheckBox IsChecked="{Binding Options.Shops.RandomizeBattalionShopStock}">
               <TextBlock Text="Randomize Battalion guild stock" TextWrapping="Wrap"/>
             </CheckBox>
@@ -62,9 +59,23 @@
             <CheckBox IsChecked="{Binding Options.Shops.RandomizeAnnaShopStock}">
               <TextBlock Text="Randomize Anna’s shop stock" TextWrapping="Wrap"/>
             </CheckBox>
+            <CheckBox IsChecked="{Binding Options.Shops.RandomizeItemShopStock}">
+              <TextBlock Text="Randomize Item shop stock" TextWrapping="Wrap"/>
+            </CheckBox>
             <CheckBox IsChecked="{Binding Options.Shops.RandomizePaganAltarStock}">
               <TextBlock Text="Randomize Pagan altar stock" TextWrapping="Wrap"/>
             </CheckBox>
+            <Border Classes="subOptions">
+              <Border.IsEnabled>
+                <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
+                  <Binding Path="Options.Shops.RandomizeItemShopStock"/>
+                  <Binding Path="Options.Shops.RandomizePaganAltarStock"/>
+                </MultiBinding>
+              </Border.IsEnabled>
+              <CheckBox IsChecked="{Binding Options.Shops.PreserveShopCertificationSeals}">
+                <TextBlock Text="Preserve certification seals" TextWrapping="Wrap"/>
+              </CheckBox>
+            </Border>
           </StackPanel>
         </Border>
         <Border Classes="card">

@@ -143,7 +143,7 @@
             <Border Classes="subOptions" IsEnabled="{Binding Options.Classes.RandomizeClassCertificationItems}">
               <StackPanel Spacing="3">
                 <CheckBox IsChecked="{Binding Options.Classes.AllowNonSealCertificationItems}">
-                  <TextBlock Text="Allow items other than Seals" TextWrapping="Wrap"/>
+                  <TextBlock Text="Allow non-certification seal items" TextWrapping="Wrap"/>
                 </CheckBox>
               </StackPanel>
             </Border>

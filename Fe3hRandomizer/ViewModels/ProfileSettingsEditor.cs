@@ -458,6 +458,7 @@ public sealed class ShopsSettingsEditor(ProfileSettingsEditor editor) : ProfileS
     public bool RandomizeMerchantShopStock { get => Value.RandomizeMerchantShopStock; set => Update(Value with { RandomizeMerchantShopStock = value }); }
     public bool RandomizePaganAltarPrices { get => Value.RandomizePaganAltarPrices; set => Update(Value with { RandomizePaganAltarPrices = value }); }
     public bool RandomizePaganAltarStock { get => Value.RandomizePaganAltarStock; set => Update(Value with { RandomizePaganAltarStock = value }); }
+    public bool PreserveShopCertificationSeals { get => Value.PreserveShopCertificationSeals; set => Update(Value with { PreserveShopCertificationSeals = value }); }
     public bool RandomizeRepairRequirements { get => Value.RandomizeRepairRequirements; set => Update(Value with { RandomizeRepairRequirements = value }); }
     public bool RandomizeSaintStatueCosts { get => Value.RandomizeSaintStatueCosts; set => Update(Value with { RandomizeSaintStatueCosts = value }); }
     public bool RandomizeSaintStatuePerks { get => Value.RandomizeSaintStatuePerks; set => Update(Value with { RandomizeSaintStatuePerks = value }); }

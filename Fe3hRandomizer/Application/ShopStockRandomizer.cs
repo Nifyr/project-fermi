@@ -24,7 +24,9 @@ public sealed class ShopStockRandomizer(ShopDataFormat format)
         if (options.Items)
         {
             ApplyTable(4236, 50, 16, 12, 13, 5, "equipment", (row, _) => LegacyShopRules.IsObtainableEquipment(row));
-            ApplyTable(5100, 200, 16, 12, 13, 15, "items", (_, position) => LegacyShopRules.IsObtainableItem(bytes, position), specialItemIndex: 13);
+            ApplyTable(5100, 200, 16, 12, 13, 15, "items", (_, position) => LegacyShopRules.IsObtainableItem(bytes, position)
+                && (!options.PreserveCertificationSeals || !LegacyShopRules.IsCertificationSeal(BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(position + 8)))),
+                specialItemIndex: 13);
         }
         if (options.Battalions) ApplyBattalions();
         if (options.Merchants) ApplyMerchantStock();
@@ -114,12 +116,14 @@ public sealed class ShopStockRandomizer(ShopDataFormat format)
         void ApplyPaganAltar(int offset, int count, int length, int availabilityOffset, int stockOffset, int limitedChance, int minimumStock, int exclusiveMaximum, int itemCategory)
         {
             var random = ForShop(FormattableString.Invariant($"pagan-altar:{itemCategory}"));
+            Func<int, bool>? exclude = itemCategory == 2 && options.PreserveCertificationSeals ? LegacyShopRules.IsCertificationSeal : null;
             foreach (var index in Enumerable.Range(0, count))
             {
                 var position = offset + index * length;
                 if (bytes[position + availabilityOffset] == 0) continue;
                 var existingItem = BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(position + 8, sizeof(ushort)));
-                BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(position + 8), LegacyItemFunctionPool.PickLocal(existingItem, itemCategory, random));
+                if (exclude?.Invoke(existingItem) == true) continue;
+                BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(position + 8), LegacyItemFunctionPool.PickLocal(existingItem, itemCategory, random, exclude));
                 var availability = random.Next(100) < limitedChance ? 2 : 1;
                 bytes[position + availabilityOffset] = (byte)availability;
                 var stock = CreateAltarStock(random, availability, minimumStock, exclusiveMaximum, singleCopyWhenLimited: itemCategory == 1);
@@ -151,6 +155,7 @@ public sealed class ShopStockRandomizer(ShopDataFormat format)
 
 public sealed record ShopStockRandomization(bool Weapons, bool Items, bool Battalions, bool Merchants, bool Anna, bool PaganAltar)
 {
+    public bool PreserveCertificationSeals { get; init; }
     public bool AnyEnabled => Weapons || Items || Battalions || Merchants || Anna || PaganAltar;
     public static ShopStockRandomization All { get; } = new(true, true, true, true, true, true);
 }

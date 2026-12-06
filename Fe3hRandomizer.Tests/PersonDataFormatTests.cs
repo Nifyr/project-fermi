@@ -814,6 +814,54 @@ public sealed class PersonDataFormatTests
         Assert.Contains(BinaryPrimitives.ReadUInt16LittleEndian(output.Bytes.AsSpan(18120)), new ushort[] { 3, 4, 6, 157, 158, 159 });
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ShopStockRandomizer_CanPreserveCertificationSealsInBothShops(bool preserveSeals)
+    {
+        var bytes = CreateShopDataBytes();
+        ushort[] seals = [158, 3, 4, 6, 157, 5, 159];
+        const int itemShop = 5100;
+        const int altarItems = 18112;
+        const int rowSize = 16;
+        for (var row = 0; row < seals.Length; row++)
+        {
+            WriteOffer(itemShop + row * rowSize, seals[row], 12);
+            WriteOffer(altarItems + row * rowSize, seals[row], 10);
+        }
+        var itemShopNonSeal = itemShop + seals.Length * rowSize;
+        var altarNonSeal = altarItems + seals.Length * rowSize;
+        WriteOffer(itemShopNonSeal, 13, 12);
+        WriteOffer(altarNonSeal, 13, 10);
+
+        var options = new ExportOptions(RandomizerSettings.UnchangedExport with
+        {
+            RandomizeItemShopStock = true,
+            RandomizePaganAltarStock = true,
+            PreserveShopCertificationSeals = preserveSeals
+        });
+        var output = new ShopStockRandomizer(new ShopDataFormat())
+            .Transform(new(ShopDataDocument.ExpectedFileName, bytes), 42, options.ShopStock).Bytes;
+
+        foreach (var shop in new[] { itemShop, altarItems })
+        {
+            var originalOffers = bytes.AsSpan(shop, seals.Length * rowSize).ToArray();
+            var exportedOffers = output.AsSpan(shop, seals.Length * rowSize).ToArray();
+            Assert.Equal(preserveSeals, originalOffers.SequenceEqual(exportedOffers));
+        }
+        Assert.Equal((ushort)13, BinaryPrimitives.ReadUInt16LittleEndian(output.AsSpan(itemShopNonSeal + 8)));
+        Assert.InRange(BinaryPrimitives.ReadUInt16LittleEndian(output.AsSpan(altarNonSeal + 8)), (ushort)13, (ushort)15);
+        Assert.False(bytes.AsSpan(itemShopNonSeal, rowSize).SequenceEqual(output.AsSpan(itemShopNonSeal, rowSize)));
+        Assert.False(bytes.AsSpan(altarNonSeal, rowSize).SequenceEqual(output.AsSpan(altarNonSeal, rowSize)));
+
+        void WriteOffer(int position, ushort item, int availabilityOffset)
+        {
+            BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(position + 8), item);
+            bytes[position + availabilityOffset] = 1;
+            bytes[position + 14] = 2;
+        }
+    }
+
     [Fact]
     public void ShopStockRandomizer_UsesSingleCopiesForLimitedAltarEquipment()
     {

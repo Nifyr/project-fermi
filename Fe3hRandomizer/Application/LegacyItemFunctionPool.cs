@@ -39,13 +39,15 @@ internal static class LegacyItemFunctionPool
         return (ushort)(offset + PickFromGroup(original - offset, group, random));
     }
 
-    public static ushort PickLocal(ushort original, int category, Random random)
+    public static ushort PickLocal(ushort original, int category, Random random, Func<int, bool>? exclude = null)
     {
         var group = Groups[category].FirstOrDefault(group => group.Contains(original));
+        if (group is not null && exclude is not null)
+            group = group.Where(item => !exclude(item)).ToArray();
         return (ushort)PickFromGroup(original, group, random);
     }
 
     // Unclassified IDs have no verified same-function replacement.
     private static int PickFromGroup(int original, int[]? group, Random random) =>
-        group is null ? original : group[random.Next(group.Length)];
+        group is null or { Length: 0 } ? original : group[random.Next(group.Length)];
 }

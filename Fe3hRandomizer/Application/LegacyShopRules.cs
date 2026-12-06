@@ -4,6 +4,9 @@ namespace Fe3hRandomizer.Application;
 
 internal static class LegacyShopRules
 {
+    // Includes the unused Combined Seal and the Abyssian Exam Pass.
+    public static bool IsCertificationSeal(int itemId) => itemId is >= 3 and <= 6 or >= 157 and <= 159;
+
     public static bool IsObtainableEquipment(int row) => MapChestRewardRandomizer.Pools[1].Contains(row);
 
     public static bool IsObtainableItem(byte[] bytes, int position) => MapChestRewardRandomizer.Pools[2].Contains(bytes[position + 8]);

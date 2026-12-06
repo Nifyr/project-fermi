@@ -143,6 +143,7 @@ public sealed record RandomizerSettings(bool RandomizeCharacterGrowths, bool Ran
     public bool RandomizeMerchantShopStock { get; init; }
     public bool RandomizeAnnaShopStock { get; init; }
     public bool RandomizePaganAltarStock { get; init; }
+    public bool PreserveShopCertificationSeals { get; init; }
     public bool RandomizeInfluencerCosts { get; init; }
     public bool RandomizeAlliedMapEquipment { get; init; }
     public bool RandomizeEnemyMapEquipment { get; init; }

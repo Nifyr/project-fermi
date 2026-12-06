@@ -30,10 +30,11 @@ internal sealed class ExportOptions(RandomizerSettings settings)
         settings.RandomizeForgeRecipes, settings.RandomizeForgeProfessorLevels);
     public ShopPriceRandomization ShopPrices { get; } = new(settings.RandomizeWeaponShopPrices, settings.RandomizeItemShopPrices,
         settings.RandomizeBattalionShopPrices, settings.RandomizeAnnaShopPrices, settings.RandomizePaganAltarPrices);
-    public ShopStockRandomization ShopStock { get; } = settings.RandomizeShopStock
+    public ShopStockRandomization ShopStock { get; } = (settings.RandomizeShopStock
         ? ShopStockRandomization.All
-        : new(settings.RandomizeWeaponShopStock, settings.RandomizeItemShopStock, settings.RandomizeBattalionShopStock,
-            settings.RandomizeMerchantShopStock, settings.RandomizeAnnaShopStock, settings.RandomizePaganAltarStock);
+        : new ShopStockRandomization(settings.RandomizeWeaponShopStock, settings.RandomizeItemShopStock, settings.RandomizeBattalionShopStock,
+            settings.RandomizeMerchantShopStock, settings.RandomizeAnnaShopStock, settings.RandomizePaganAltarStock))
+        with { PreserveCertificationSeals = settings.PreserveShopCertificationSeals };
 
     public bool AlliedTalents => settings.RandomizeCharacterActivities || settings.RandomizeBuddingTalents;
     public bool EnemyTalents => settings.RandomizeEnemyBuddingTalents;
