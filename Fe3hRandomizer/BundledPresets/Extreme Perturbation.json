@@ -188,6 +188,7 @@
     "RandomizeMerchantShopStock": true,
     "RandomizeAnnaShopStock": true,
     "RandomizePaganAltarStock": true,
+    "PreserveShopCertificationSeals": true,
     "RandomizeInfluencerCosts": true,
     "RandomizeAlliedMapEquipment": false,
     "RandomizeEnemyMapEquipment": true,
